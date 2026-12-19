@@ -228,7 +228,7 @@ hardware would punish. New behaviour comes with a test of that kind.
 ## Related work
 
 Ice Cold has two more repos. `icecold-masterhub-firmware` is open firmware for the Base and the Modules: none of it
-runs on hardware yet. `icecold-masterhub-accessories` is printable accessories for the Base.
+runs on hardware yet. `icecold-masterhub-accessories` is accessories you make yourself: printed parts so far, with room for boards.
 
 This stands on what others worked out and published about the MasterHub's protocol, with thanks:
 [HubDeck](https://github.com/Przemotar/hubdeck), OpenMasterHUB (`hoxton314/openmasterhub`),
