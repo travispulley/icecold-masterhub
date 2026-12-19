@@ -1,0 +1,557 @@
+* { box-sizing: border-box; }
+/* --held is the one accent: a Place an Applet holds, or one a pick is about to give it */
+:root { --held: #b8a1ff; }
+body { margin: 0; font: 14px/1.4 system-ui, sans-serif; background: #16181c; color: #dde1e7; }
+main { padding: 20px 24px 40px; max-width: 1320px; }
+header { display: flex; align-items: baseline; gap: 14px; }
+h1 { font-size: 20px; margin: 0 0 4px; }
+h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: #8a93a3; margin: 18px 0 8px; }
+p.sub { margin: 0 0 14px; color: #8a93a3; }
+button, select, input { font: inherit; }
+button { background: #2a2f38; color: #dde1e7; border: 1px solid #3b4250; border-radius: 6px; padding: 4px 10px; cursor: pointer; }
+button:hover { background: #343a46; }
+button:disabled { opacity: .4; cursor: default; }
+button:disabled:hover { background: #2a2f38; }
+[hidden] { display: none !important; }
+
+.status { font-size: 12px; padding: 1px 10px; border-radius: 999px; background: #1d3a25; color: #b8f0c2; }
+.status.off { background: #4a2020; color: #ffb8b0; }
+header .history { margin-left: auto; display: flex; gap: 6px; }
+
+/* The History panel: the first box of the side column, under Undo and Redo, in the page's flow. Its rows are states, newest
+   first, each one button: two swatches (before, then after) where the step changed a colour, then the step's words. The state
+   in force has the accent bar, a pointer and bold words; the rows above it, undone, are greyed and slanted. At most ten
+   rows high (a long step takes two lines) and never more than three tenths of the window, the list scrolls within itself. Its button in the header shows pressed while the panel is open. */
+header .history button[aria-pressed="true"] { background: #3b4250; border-color: #8a93a3; color: #fff; }
+.historypanel { background: #22262d; border: 1px solid #343a46; border-radius: 14px; padding: 10px 6px 8px; min-width: 0; display: flex; flex-direction: column; }
+.historypanel > * { flex: none; }
+.historypanel .head { display: flex; align-items: center; padding: 0 2px 6px 8px; }
+.historypanel h2 { margin: 0; flex: 1; }
+.historypanel .close { padding: 0 7px; font-size: 16px; line-height: 20px; border-color: transparent; background: none; color: #8a93a3; }
+.historypanel .close:hover { color: #fff; background: #343a46; }
+.historylist { list-style: none; margin: 0; padding: 0; max-height: min(270px, 30vh); overflow-y: auto; position: relative; scrollbar-width: thin; scrollbar-color: #4a5262 transparent; }
+.historylist button { display: flex; align-items: center; gap: 6px; width: 100%; min-height: 27px; padding: 3px 8px 3px 0; text-align: left; line-height: 1.25;
+  background: none; border: 0; border-left: 3px solid transparent; border-radius: 0 6px 6px 0; }
+.historylist button:hover { background: #2a2f38; }
+.historylist button:disabled { opacity: .45; }
+.historylist button:disabled:hover { background: none; }
+.historylist .mark { flex: none; width: 13px; text-align: right; font-size: 10px; color: var(--held); }
+.historylist .words { flex: 1; min-width: 0; overflow-wrap: anywhere; } /* a long step takes a second line: no word of it is cut */
+.historylist .swatches { flex: none; display: inline-flex; align-items: center; gap: 2px; color: #8a93a3; font-size: 11px; }
+.historylist .swatches i { width: 13px; height: 13px; border-radius: 3px; border: 1px solid #5a6373; }
+.historylist .current { cursor: default; background: #2d2a3d; border-left-color: var(--held); font-weight: 600; color: #fff; }
+.historylist .current:hover { background: #2d2a3d; }
+.historylist .undone .words { color: #7a8392; font-style: italic; }
+.historylist .undone .swatches { opacity: .45; }
+.historylist .start .words { color: #aab2c0; }
+.historylist .current.start .words { color: #fff; }
+.historypanel .hint { color: #8a93a3; font-size: 12px; margin: 6px 8px 0; }
+
+/* Settings: a button in the header and, while it is open, a panel under the header: when the MasterHub goes dark, after how
+   many minutes, what the first touch in the dark does, and Dark now. While the MasterHub is dark a bar under the header says
+   so, with Wake, and the desk is dimmed: it goes on showing what would show. */
+header .settings-toggle[aria-pressed="true"] { background: #3b4250; border-color: #8a93a3; color: #fff; }
+.settingspanel { background: #22262d; border: 1px solid #343a46; border-radius: 14px; padding: 10px 14px 12px; margin: 8px 0 14px; max-width: 640px; }
+.settingspanel .head { display: flex; align-items: center; padding-bottom: 6px; }
+.settingspanel h2 { margin: 0; flex: 1; }
+.settingspanel .close { padding: 0 7px; font-size: 16px; line-height: 20px; border-color: transparent; background: none; color: #8a93a3; }
+.settingspanel .close:hover { color: #fff; background: #343a46; }
+.settingspanel .fields { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 8px 12px; align-items: center; }
+.settingspanel select, .settingspanel input { background: #16181c; color: #dde1e7; border: 1px solid #3b4250; border-radius: 6px; padding: 3px 6px; min-width: 0; }
+.settingspanel input { width: 6em; }
+.settingspanel input:disabled { opacity: .4; }
+.settingspanel select:focus, .settingspanel input:focus { outline: 2px solid #ffd84a; outline-offset: 0; }
+.settingspanel .hint { color: #8a93a3; font-size: 12px; margin: 8px 0 0; }
+.settingspanel .foot { display: flex; align-items: center; gap: 12px; margin-top: 10px; }
+.settingspanel .foot .hint { margin: 0; }
+.settingspanel .foot button { flex: none; }
+.darkbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 6px 0 10px; padding: 6px 12px; background: #0c0d10; border: 1px solid #ffd84a; border-radius: 10px; }
+.darkmark { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: #16181c; background: #ffd84a; border-radius: 999px; padding: 1px 10px; }
+.darknote { flex: 1; min-width: 200px; color: #dde1e7; }
+/* While it is dark the tiles go on showing what would show, dimmed: what is dimmed is what a Module shows, each Screen's
+   picture and each Light, and none of the words (a tile's title, its counts and numbers, the name of what holds a Place),
+   which stay as they are to be read. A Screen's canvas has its brightness as a filter of its own (main.ts), so it is dimmed
+   by its opacity, over the black of its Key or Dial; a Light is dimmed by a filter, which its breathing (an opacity) and its
+   strobe (a colour) go on under, and a Light whose Effect is drawn as a turning hue turns it dimmed: the Effect's class is on
+   the ring, the track and the bar themselves, the elements dimmed (bench-dark.test.ts holds the rule to that). A Knob's and a
+   Fader's LEDs' dots are in the element dimmed, and a Base's in its rim, so every dot dims with its Light. */
+.desk.dark :is(.key, .dial) canvas { opacity: .35; }
+.desk.dark :is(.knob, .fbar, .basebar, .rim) { filter: brightness(.4) saturate(.6); }
+.desk.dark :is(.knob, .fbar, .basebar).fx-other { animation-name: hue-dark; }
+@keyframes hue-dark { from { filter: brightness(.4) saturate(.6) hue-rotate(0deg); } to { filter: brightness(.4) saturate(.6) hue-rotate(360deg); } }
+
+/* Presets: six slots under the header */
+h2.presets-title { margin-top: 0; }
+.presets { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; margin-bottom: 20px; }
+.preset { background: #22262d; border: 1px solid #343a46; border-radius: 10px; padding: 8px 10px; }
+.preset .head { display: flex; align-items: baseline; gap: 8px; height: 26px; margin-bottom: 6px; }
+.preset .n { font-size: 12px; color: #8a93a3; font-variant-numeric: tabular-nums; }
+.preset .name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.preset .name.empty { color: #8a93a3; }
+.preset input { flex: 1; min-width: 0; background: #16181c; color: #dde1e7; border: 1px solid #3b4250; border-radius: 6px; padding: 2px 6px; }
+.preset input:focus { outline: 2px solid #ffd84a; outline-offset: 0; }
+.preset .row { display: flex; gap: 4px; }
+.preset button { flex: 1; padding: 2px 0; font-size: 12px; }
+
+/* The desk with the Applets beside it and the inspectors at the side; narrower, the Applets go under the desk; narrower still,
+   the inspectors go under the desk too, beside the Applets. A long log line scrolls in the log, never pushes a column. */
+.layout { display: grid; gap: 20px; grid-template-columns: auto minmax(0, 1fr) 280px; grid-template-rows: auto 1fr;
+  grid-template-areas: "desk applets side" "msgs applets side"; }
+@media (max-width: 1239px) {
+  .layout { grid-template-columns: minmax(0, 1fr) 280px; grid-template-rows: auto auto 1fr; grid-template-areas: "desk side" "applets side" "msgs side"; }
+}
+@media (max-width: 1039px) {
+  .layout { grid-template-rows: none; grid-template-areas: "desk desk" "applets side" "msgs msgs"; }
+}
+/* The desk: a section for each MasterHub, one under another. Every section lays its tiles out on the desk's own two columns,
+   so the tiles line up down the page: Key and Knob modules in the first, Dial, Fader and Roller modules in the second, the Base
+   across both. A section fills its own rows from the top, so a second Fader module goes beside the Knob module, not under everything. */
+.desk { grid-area: desk; align-self: start; display: grid; grid-template-columns: auto auto; gap: 14px; justify-content: start; transition: opacity .2s; }
+.desk.off { opacity: .45; }
+.hub { grid-column: 1 / 3; display: grid; grid-template-columns: subgrid; grid-auto-flow: row dense; gap: 14px; min-width: 0; }
+.hub > .hubtitle { grid-column: 1 / 3; margin: 6px 0 -6px; }
+.hub:first-child > .hubtitle { margin-top: 0; }
+.hub { scroll-margin-top: 12px; }
+/* The jumps to each MasterHub, shown past two of them, at the head of the column that stays in sight */
+.hubnav { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; font-size: 12px; color: #8a93a3; }
+.hubnav button { min-width: 26px; padding: 1px 6px; font-size: 12px; font-variant-numeric: tabular-nums; }
+.tile.of-key, .tile.of-knob { grid-column: 1; }
+.tile.of-dial, .tile.of-fader, .tile.of-roller { grid-column: 2; }
+.side { grid-area: side; align-self: start; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.side-in { display: contents; }
+.messages { grid-area: msgs; min-width: 0; contain: inline-size; } /* its width comes from the columns, never from a log line */
+.messages h2 { margin-top: 0; }
+/* With more than one MasterHub the desk is taller than the window: what works on it stays in sight beside it. The column is
+   as tall as the rows it is given and the inspectors stick inside it, so they follow the desk and stop where it ends: they
+   never lie over the Pixel view under it, whose Probe is at the right of the page. */
+@media (min-width: 1040px) {
+  .layout.many .side { align-self: stretch; display: block; }
+  .layout.many .side-in { display: flex; flex-direction: column; gap: 14px; position: sticky; top: 12px; max-height: calc(100vh - 24px); overflow-y: auto; }
+  /* The column is no taller than the window, so the History panel gives way to what is under it: its list shrinks, down to
+     two rows, before the column itself has to scroll, and the inspector's last button stays in reach. */
+  .layout.many .side-in > * { flex: none; }
+  .layout.many .side-in > .historypanel { flex: 0 1 auto; min-height: 142px; }
+  .layout.many .historypanel > .historylist { flex: 0 1 auto; min-height: 0; }
+}
+@media (min-width: 1240px) {
+  .layout.many .applets { position: sticky; top: 12px; max-height: calc(100vh - 24px); overflow-y: auto; }
+}
+
+.tile { background: #22262d; border: 1px solid #343a46; border-radius: 14px; padding: 14px; }
+.tile.absent > :not(.title) { opacity: .35; filter: grayscale(.8); }
+.tile > .title { font-size: 12px; color: #8a93a3; cursor: pointer; display: block; margin-bottom: 8px; user-select: none; }
+.tile > .title:hover { color: #fff; }
+.tile.base { grid-column: 1 / 3; }
+/* A Module's name, shown once two Modules of a kind are listed: a small tag beside what the Module is */
+.mname { font: 11px ui-monospace, monospace; color: #c9d1dc; background: #16181c; border: 1px solid #343a46; border-radius: 4px; padding: 0 4px; }
+.insp h1 .mname { font-size: 12px; font-weight: normal; vertical-align: 2px; }
+.inspected { outline: 1px solid var(--held); outline-offset: 2px; } /* the Places of the Placement open in the inspector */
+.sel { outline: 3px solid #ffd84a; outline-offset: 2px; }
+.led.sel { outline-width: 2px; outline-offset: 1px; } /* a dot is small: a lighter mark, close to it */
+.led.inspected { outline-offset: 1px; }
+
+/* A pick: the Places it can take outlined, those picked marked, the rest dimmed; the selection is not shown meanwhile */
+.desk.picking .sel, .desk.picking .inspected { outline: none; }
+.desk.picking .take { outline: 2px dashed var(--held); outline-offset: 2px; }
+.desk.picking .picked { outline: 3px solid var(--held); outline-offset: 2px; }
+.desk.picking .dim { opacity: .3; cursor: default; }
+/* On a dot the pick's mark is one thin solid line with no offset, so the eight along a Fader do not run into one another; a
+   picked dot is filled with the accent as well. */
+.desk.picking .led.take { outline: 1px solid var(--held); outline-offset: 0; }
+.desk.picking .led.picked { outline: 1px solid var(--held); outline-offset: 0; background: var(--held) !important; border-color: #16181c; }
+
+/* Key module: its canvas, the Key Screen's 480 x 272 pixels to one scale (392 px across, the width the 5 Keys always took),
+   each Key at its Key window (main.ts places it, in hundredths of the canvas) showing that window of the Screen. Between the
+   Keys is the void: the tile's own background shows there, never black, so a black pixel and a void pixel differ. A Key has
+   no border of its own, which would cover its edge pixels: the line round it is drawn outside it, in the void. On a board
+   the canvas is drawn turned (--cw and --ch are its size as drawn), as large as fits the tile. */
+.keys { width: 392px; }
+.keycanvas { position: relative; width: 100%; aspect-ratio: var(--cw, 480) / var(--ch, 272); }
+.key { position: absolute; background-color: #000; box-shadow: 0 0 0 1px #3b4250; cursor: pointer; user-select: none; overflow: hidden; }
+.key.down { box-shadow: 0 0 0 2px #fff; transform: scale(.93); z-index: 1; }
+.key canvas, .dial canvas { display: block; width: 100%; height: 100%; }
+
+/* Dial module */
+.dial { width: 140px; height: 140px; border-radius: 50%; background: #000; border: 5px solid #555; margin: 0 auto; cursor: pointer; position: relative; }
+.dial canvas { border-radius: 50%; }
+.dial.down { transform: scale(.92); border-color: #fff; }
+.count { text-align: center; margin-top: 6px; color: #aab2c0; font-variant-numeric: tabular-nums; }
+
+/* Knob module: Knob 2 above Knobs 0 and 1 */
+.knobs { display: grid; grid-template-columns: 1fr 1fr; justify-items: center; gap: 10px 24px; padding: 4px 8px; }
+.knobs .k2 { grid-column: 1 / 3; grid-row: 1; }
+.knob { --ring: 6px; position: relative; width: 64px; height: 64px; border-radius: 50%; background: #222; border: var(--ring) solid #333; cursor: pointer; user-select: none; margin: 0 auto 4px; }
+/* The ring is the Knob's Light: main.ts gives its border the Light's colour and the ring the Light's Effect, but neither while
+   an LED of the Light is set alone on a Module that lights each LED: then the ring is its own grey and the dots show the Light. */
+.knob.down { transform: scale(.9); background: #3a3f4a; }
+.knobs .label { text-align: center; color: #aab2c0; font-size: 12px; font-variant-numeric: tabular-nums; }
+
+/* Fader module */
+.faders { display: flex; gap: 16px; }
+.faders > div { text-align: center; font-variant-numeric: tabular-nums; }
+.fbar { width: 26px; height: 150px; background: #111; border-radius: 6px; position: relative; cursor: pointer; margin-bottom: 4px; }
+/* The track is the Fader's Light, as the ring is a Knob's. The fill is cut to the track's corners by a box of its own, so the
+   track itself cuts nothing and a dot's outline shows whole. With no colour (an LED of the Light set alone) the fill is a grey
+   over the track's own black: the mark of the Fader's position, no Light's. */
+.fbar > .clip { position: absolute; inset: 0; border-radius: inherit; overflow: hidden; }
+.fbar u { position: absolute; bottom: 0; left: 0; right: 0; height: var(--at); background: rgba(255,255,255,.3); border-top: 4px solid #fff; }
+
+/* Roller module: two rollers side by side, roller 1 at the left (as on the device, board.ts), each a long rounded bar with fine
+   grooves across it and the Clicks heard from it, down and up, under it. No ring and no press: a roller is turned. */
+.rollers { display: flex; gap: 14px; }
+.rollers > div { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: stretch; }
+.roller { width: 96px; height: 26px; border-radius: 13px; border: 1px solid #4a5262; user-select: none; margin: 0 auto 4px;
+  background: repeating-linear-gradient(to right, #1a1d22 0 2px, #4b5260 2px 3px, #2c313a 3px 6px);
+  box-shadow: inset 0 4px 5px rgba(255,255,255,.1), inset 0 -4px 5px rgba(0,0,0,.55); }
+.rollers .count { margin-top: 0; font-size: 12px; }
+.rollers .holder { max-width: 100%; }
+
+/* Base strip */
+.basebar { height: 12px; border-radius: 6px; background: #333; cursor: pointer; }
+
+/* Every LED its own: a dot for each LED of each Light, where the LED sits (main.ts places each in hundredths of its layer,
+   from the Service's table of seats, which is assumed). The layer is the ring of a Knob along the middle of its rim, the
+   track of a Fader, and for a Base its rim: over the face of a board, or drawn kind by kind a box in the Base's tile, 3 wide
+   to 2 tall, there only while a dot of it is drawn. A dot that is simply its Light's is not drawn on an idle desk (main.ts
+   hides it; leds.ts, dotLook, says when it shows, and when only faintly: under the pointer). A dot is dark while it shows nothing, with a light edge once an Applet set it alone (set), and an edge in the
+   accent while a Placement holds the LED's own Place (held): an edge and no ring round it, so that the colour keeps the dot. It is a Place: selected, picked and dimmed as any other. In
+   Operate the pointer goes through it, so a Fader drags and a Knob presses under its dots. */
+.leds { position: absolute; inset: 0; pointer-events: none; }
+.knob > .leds { inset: calc(var(--ring) / -2); }
+.led { --dot: 9px; position: absolute; width: var(--dot); height: var(--dot); margin: calc(var(--dot) / -2) 0 0 calc(var(--dot) / -2); border-radius: 50%;
+  background: #2a2d33; border: 1px solid #14161a; cursor: pointer; pointer-events: auto; }
+.led.faint { opacity: .55; }
+/* A dot that is set alone, or one of a Light drawn LED by LED, is all there is to see of its LED: larger, a tenth of a cell on a board */
+.led.on { --dot: 11px; }
+.led.set { border-color: rgba(232, 236, 242, .8); }
+.led.held { border-color: var(--held); }
+.board .led { --dot: 7px; }
+.board .led.on { --dot: calc(var(--cell) * .1); }
+.rim { position: relative; width: 150px; aspect-ratio: 3 / 2; margin: 8px 6px 16px; border: 1px solid #4a5262; border-radius: 8px; }
+.rim.lies { width: auto; aspect-ratio: auto; margin: -10px; border: 0; pointer-events: none; }
+.rim.absent { opacity: .4; }
+.desk.operate .led { pointer-events: none; }
+/* In a pick a dot takes the pointer only where the pick can have it, or has it and can let it go: a click on any other goes
+   to what lies under it, the Light it is on or, under a dot of the Base's rim, a Key. */
+.desk.picking .led:not(.take, .picked) { pointer-events: none; }
+
+/* A MasterHub drawn as it lies (board.ts, main.ts's boardSection): its Base's face, 4 cells by 6 with its cells marked, and
+   each Module's tile over the cells it covers, every cell one size (--cell), so a Module that hangs over an edge of the Base is
+   drawn hanging over it. The Base's own tile and the Turn button stand beside the board; a Module that is not on it goes in a
+   row under it, drawn as a tile drawn kind by kind is. On the board a tile lays its Controls out on a grid turned as its Module
+   is (main.ts sets --grid-columns and --grid-rows on the grid, --grid-column and --grid-row on each Control, from controlCells)
+   and turns its Screen's picture by --turn; a Key module's tile draws its whole canvas turned instead (main.ts, keyTile). Its
+   words stay upright. Nothing here touches a tile drawn kind by kind. */
+/* How wide a MasterHub may be drawn: --room, as wide as the desk drawn kind by kind (a Key module's tile, 422 px, and a Fader
+   module's beside it, 224 px, with the gap between). The desk's column is as wide as its widest section and the Applets
+   column takes what is left, so a section wider than that would squeeze the Applets on every MasterHub's account. So a
+   section is never wider than --room. A board of the Base's 4 columns has the Base's column beside it; one of 6 (a Module
+   hanging two columns over an edge, as on the device now) leaves no room beside it, and the Base's column wraps under the
+   board (.lie). Past 6 columns (main.ts sets --columns; 7 for the first arrangement turned a quarter) the board alone would
+   not fit, and its cells shrink until it does, with its padding (10 px each side): 91 px at 7. Every Control is sized in
+   cells, so it shrinks with them; cells shrunk further than that would leave a small tile no room for its Control once its
+   title wraps. */
+.desk { --cell: 100px; --room: 660px; }
+.hub.lies { --cell: min(100px, (var(--room) - 20px) / var(--columns)); max-width: var(--room);
+  display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+.lie { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 14px; } /* too narrow for both, the Base's tile goes under the board */
+/* The face stands out round its cells by a rim, as a Base does round the Modules on it: where a Module hangs over an edge,
+   its tile runs on past the rim, so the overhang shows even when the Modules cover every cell. */
+.board { display: grid; padding: 10px; }
+.board > .face { margin: -10px; border: 1px solid #4a5262; border-radius: 16px; background-color: #2b3039; background-origin: content-box;
+  padding: 9px; background-image: linear-gradient(to right, #3b4250 1px, transparent 1px), linear-gradient(to bottom, #3b4250 1px, transparent 1px);
+  background-size: var(--cell) var(--cell); }
+.board > .tile { margin: 3px; padding: 8px 10px; border-radius: 10px; min-width: 0; min-height: 0; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,.4);
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto minmax(0, 1fr); }
+.board > .tile > .title { grid-column: 1; grid-row: 1; margin-bottom: 4px; }
+.board > .tile > .plug { grid-column: 2; grid-row: 1; float: none; margin: -3px 0 0 6px; align-self: start; }
+.board > .tile > :not(.title, .plug) { grid-column: 1 / -1; min-height: 0; }
+.beside { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; width: calc(var(--cell) * 1.4); }
+.beside > .tile.base { align-self: stretch; padding: 10px 12px; }
+.under { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 14px; }
+
+.board .knobs, .board .faders, .board .rollers { display: grid; grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
+  grid-template-rows: repeat(var(--grid-rows), minmax(0, 1fr)); }
+.board .knobs > div, .board .faders > div, .board .rollers > div { grid-column: var(--grid-column); grid-row: var(--grid-row); min-width: 0; min-height: 0; }
+.board .dial canvas { transform: rotate(var(--turn)); }
+/* the canvas as large as the room under the tile's title allows, whichever way round it is drawn */
+.board .keys { width: auto; container-type: size; display: grid; place-items: center; }
+.board .keycanvas { width: min(100cqw, 100cqh * var(--cw) / var(--ch)); }
+.board > .tile.of-dial { grid-template-rows: auto minmax(0, 1fr) auto auto; }
+.board .dial { height: min(calc(var(--cell) * 1.16), 100%); width: auto; aspect-ratio: 1; align-self: center; border-width: 4px; }
+.board .count { margin-top: 2px; }
+.board .knobs { gap: 2px 4px; padding: 0; align-items: center; }
+.board .knob { --ring: 5px; width: calc(var(--cell) * .48); height: calc(var(--cell) * .48); margin-bottom: 2px; }
+.board .knobs .label { font-size: 11px; line-height: 1.25; }
+.board .knobs .holder { max-width: 100%; }
+/* A Roller module lies 4 cells by 1, each roller 2 by 1: its bar as long as its cell and nearly as tall as the Module allows */
+.board .rollers { gap: 4px 8px; padding: 0; align-items: stretch; }
+.board .rollers > div { justify-content: center; }
+.board .roller { width: 100%; height: calc(var(--cell) * .3); border-radius: calc(var(--cell) * .15); margin-bottom: 2px; }
+.board .rollers .count { font-size: 11px; line-height: 1.25; }
+/* turned a quarter either way it lies 1 cell by 4: each bar stands along its two cells, its counts beside it, one above the other */
+.board > .tile:is([data-turn="90"], [data-turn="270"]) .rollers > div { flex-direction: row; align-items: center; justify-content: center; gap: 6px; }
+.board > .tile:is([data-turn="90"], [data-turn="270"]) .roller { width: calc(var(--cell) * .28); height: auto; align-self: stretch; margin: 0;
+  background: repeating-linear-gradient(to bottom, #1a1d22 0 2px, #4b5260 2px 3px, #2c313a 3px 6px);
+  box-shadow: inset 5px 0 5px rgba(255,255,255,.1), inset -5px 0 5px rgba(0,0,0,.55); }
+.board > .tile:is([data-turn="90"], [data-turn="270"]) .rollers .count { text-align: left; }
+.board > .tile:is([data-turn="90"], [data-turn="270"]) .rollers .count > span { display: block; }
+.board > .tile:is([data-turn="90"], [data-turn="270"]) .rollers .count > .sep { display: none; }
+.board .faders { gap: 4px 8px; }
+.board .faders > div { display: flex; flex-direction: column; align-items: center; }
+.board .fbar { flex: 1 1 0; min-height: 0; width: 24px; height: auto; margin-bottom: 2px; }
+.board .faders .holder { width: 100%; margin: 1px 0 0; }
+/* A Fader module turned half a turn: each Fader's top, 100, is at the bottom */
+.board > .tile[data-turn="180"] .fbar u { top: 0; bottom: auto; border-top: 0; border-bottom: 4px solid #fff; }
+/* Turned a quarter either way: each Fader lies along its row, its number after it; its top to the right turned clockwise,
+   to the left turned anticlockwise */
+.board > .tile:is([data-turn="90"], [data-turn="270"]) .faders > div { display: grid; grid-template-columns: minmax(0, 1fr) 2.2em; align-items: center; column-gap: 6px; }
+.board > .tile:is([data-turn="90"], [data-turn="270"]) .fbar { width: auto; height: 22px; margin: 0; }
+.board > .tile:is([data-turn="90"], [data-turn="270"]) .faders .holder { grid-column: 1 / -1; }
+.board > .tile:is([data-turn="90"], [data-turn="270"]) .fbar u { top: 0; bottom: 0; height: auto; width: var(--at); border-top: 0; }
+.board > .tile[data-turn="90"] .fbar u { left: 0; right: auto; border-right: 4px solid #fff; }
+.board > .tile[data-turn="270"] .fbar u { left: auto; right: 0; border-left: 4px solid #fff; }
+
+/* The label of a Place: the holder (the Applet's name, a pin mark when its Placement is Pinned, its word when it is missing or
+   failed), and below it, quieter, the blocked Placements that list the Place ("Drift blocked"). Small and quiet: over the foot
+   of a Key, under the Dial, a Knob or a Fader, beside "Base". */
+.holder { display: block; font-size: 10px; line-height: 13px; color: #aab2c0; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.holder .who, .holder .blocked { display: block; overflow: hidden; text-overflow: ellipsis; }
+.holder .who { color: var(--held); }
+.holder .blocked { color: #8a93a3; }
+.pin { display: inline-block; width: 7px; height: 10px; margin-right: 3px; vertical-align: -1px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 10'%3E%3Cpath d='M1 0h5v1L5 2v2.5L6.5 6H4l-.5 4L3 6H.5L2 4.5V2L1 1z' fill='%23aab2c0'/%3E%3C/svg%3E") center / contain no-repeat; }
+.holder .word { margin-left: 4px; }
+.holder .word.missing { color: #8a93a3; }
+.holder .word.failed { color: #ff8a7a; }
+.key .holder { position: absolute; left: 2px; right: 2px; bottom: 2px; border-radius: 3px; background: rgba(14, 16, 19, .72); }
+.key .holder .word { display: block; margin: 0; }
+/* a Key with only blocked ones: two lines at most, so the word "blocked" is not the part cut off */
+.key .holder:not(.both) .blocked { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+/* a Key with a holder and blocked ones: one line, the holder's name giving way to the `+n` of the blocked */
+.key .holder.both { display: flex; justify-content: center; padding: 0 2px; }
+.key .holder.both .who { min-width: 0; }
+.key .holder.both .blocked { flex: none; margin-left: 3px; }
+.tile > .holder { margin-top: 6px; }
+.knobs .holder { max-width: 90px; }
+.faders .holder { width: 42px; margin: 2px -8px 0; }
+.title .holder, .title .holder .who, .title .holder .blocked { display: inline; }
+.title .holder { margin-left: 8px; }
+.title .holder .blocked { margin-left: 8px; }
+
+/* Lighting effects: what the Module is told. Strobe and spring as the device shows them: the colour hard on for half the
+   period, then dark as an off Light for the other half (periods set from main.ts). The others shown roughly. */
+.fx-breathing { animation: breathe 2s ease-in-out infinite; }
+.fx-strobe { animation: flash var(--strobe-ms) step-end infinite; }
+.fx-spring { animation: flash var(--spring-ms) step-end infinite; }
+.knob.fx-strobe, .knob.fx-spring { animation-name: flash-ring; }
+.fx-other { animation: hue 3s linear infinite; }
+@keyframes breathe { 50% { opacity: .35; } }
+@keyframes flash { 50%, 100% { background-color: #2a2d33; } }
+@keyframes flash-ring { 50%, 100% { border-color: #2a2d33; } }
+@keyframes hue { to { filter: hue-rotate(360deg); } }
+
+/* Applets: one button per Applet, beside the desk; the pick bar above them while a pick is under way */
+.applets { grid-area: applets; align-self: start; min-width: 0; background: #22262d; border: 1px solid #343a46; border-radius: 14px; padding: 14px; }
+.applets h2 { margin: 0 0 8px; }
+.appletlist { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(180px, 100%), 1fr)); gap: 6px; }
+.appletlist .hint { color: #8a93a3; font-size: 12px; margin: 0; }
+button.applet { display: block; text-align: left; padding: 6px 10px; min-width: 0; }
+button.applet .name { display: block; }
+button.applet .desc { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 12px; color: #8a93a3; }
+button.applet.chosen { border-color: var(--held); }
+.pickbar { border: 1px solid var(--held); border-radius: 10px; padding: 8px 10px; margin-bottom: 10px; }
+.pickbar .what { overflow-wrap: anywhere; }
+.pickbar .why { margin: 4px 0 0; color: #8a93a3; font-size: 12px; }
+.pickbar label.check { margin-top: 6px; }
+.pickbar .row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-top: 6px; }
+.pickbar .hint { color: #8a93a3; font-size: 12px; margin: 6px 0 0; }
+label.check { display: inline-flex; align-items: center; gap: 4px; }
+
+/* Inspector, and the Placement inspector above it */
+.insp { background: #22262d; border: 1px solid #343a46; border-radius: 14px; padding: 14px; }
+.insp h1 { font-size: 16px; overflow-wrap: anywhere; }
+.insp h3 { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: #8a93a3; margin: 16px 0 4px; }
+.insp label { display: block; margin: 8px 0 2px; color: #8a93a3; font-size: 12px; }
+.insp label.check { display: flex; color: #dde1e7; font-size: 14px; }
+.insp .row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.insp input[type=range], .insp select, .insp input[type=file] { width: 100%; }
+/* the inspector's own fields, not the picker's hex field inside it */
+.insp > input[type=text], .insp > input[type=number] { width: 100%; background: #16181c; color: #dde1e7; border: 1px solid #3b4250; border-radius: 6px; padding: 2px 6px; }
+.insp > input[type=text]:focus, .insp > input[type=number]:focus { outline: 2px solid #ffd84a; outline-offset: 0; }
+
+/* The nudge of a Key's image: the four arrows as a cross, the nudge and Reset beside them */
+.nudge { display: flex; align-items: center; gap: 14px; padding: 6px 8px; border: 1px solid #343a46; border-radius: 10px; }
+.nudge:hover { border-color: #8a93a3; } /* the arrow keys are its arrows while the pointer is in it */
+.nudge-pad { display: grid; grid-template-columns: repeat(3, 30px); grid-template-rows: repeat(3, 26px); gap: 2px; }
+.nudge-pad button { padding: 0; line-height: 1; }
+.nudge-up { grid-area: 1 / 2; }
+.nudge-left { grid-area: 2 / 1; }
+.nudge-right { grid-area: 2 / 3; }
+.nudge-down { grid-area: 3 / 2; }
+.nudge-side { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+.nudge-value { font: 16px ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+
+/* Colour picker: the disc (hue round it, saturation outward), eight swatches, the last six colours and a hex field */
+.picker { display: grid; gap: 8px; justify-items: center; margin-top: 4px; }
+.picker .disc { position: relative; width: 208px; height: 208px; border-radius: 50%; cursor: crosshair; touch-action: none; user-select: none; }
+.picker .disc:focus-visible { outline: 2px solid #ffd84a; outline-offset: 3px; }
+.picker canvas { display: block; width: 100%; height: 100%; border-radius: 50%; }
+.picker .disc i { position: absolute; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1.5px #000, 0 1px 4px rgba(0,0,0,.6); pointer-events: none; }
+.picker .swatches { display: flex; gap: 6px; }
+.picker .swatch { width: 22px; height: 22px; padding: 0; border-radius: 50%; border: 1px solid #3b4250; }
+.picker .swatch:hover { transform: scale(1.15); }
+.picker .swatch:disabled { background: none; border-style: dashed; opacity: .5; transform: none; }
+.picker .last { display: flex; gap: 8px; align-items: center; }
+.picker .hex { width: 76px; font: 12px ui-monospace, monospace; background: #16181c; color: #dde1e7; border: 1px solid #3b4250; border-radius: 6px; padding: 3px 6px; }
+.picker .hex:focus { outline: 2px solid #ffd84a; outline-offset: 0; }
+.insp .hint { color: #8a93a3; font-size: 12px; margin: 2px 0 0; }
+.insp.placement { border-color: var(--held); }
+.insp.placement p.sub { margin-bottom: 6px; overflow-wrap: anywhere; }
+.insp .error { color: #ff8a7a; font-size: 12px; margin: 0 0 6px; overflow-wrap: anywhere; }
+.insp .thumb { display: block; max-width: 100%; max-height: 96px; border-radius: 6px; background: #000; margin: 2px 0 6px; }
+.insp .actions { margin-top: 16px; }
+.insp .other { display: flex; gap: 6px; align-items: center; margin: 6px 0 0; }
+.insp .other .who { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.insp .other .word { color: #8a93a3; font-size: 12px; }
+.insp .other button { padding: 2px 8px; font-size: 12px; }
+.insp .confirm { margin-top: 10px; padding: 8px 10px; border: 1px solid #ff8a7a; border-radius: 10px; }
+.insp .confirm p { margin: 0 0 6px; }
+/* A Module's name: where the Module is, the swap and the forget. The last part of the inspector, and a quiet one. */
+.insp .namepart { margin-top: 18px; border-top: 1px solid #343a46; }
+.insp .namepart .hint { overflow-wrap: anywhere; }
+.insp .namepart .actions { margin-top: 8px; }
+.insp .namepart .error { margin-top: 6px; }
+
+/* The Pixel view, across the page under the desk while a Key module is selected: its canvas at a whole-number scale, every
+   pixel a square (main.ts sizes the stage), with the outlines of the windows and the hatch of the void on a canvas of their
+   own over it, one pixel larger all round. Beside it, or under it where there is no room, the Probe. It stands right under
+   the desk: beside the desk the Applets list is then only as tall as the desk and the inspector, and scrolls (contain: its
+   own length no longer sets the row's height); narrower, the list goes under the Pixel view. */
+.layout.pixels { grid-template-rows: auto auto 1fr; grid-template-areas: "desk applets side" "pix pix pix" "msgs msgs msgs"; }
+.layout.pixels.touring { grid-template-areas: "desk tour side" "pix pix pix" "msgs applets applets"; }
+@media (min-width: 1240px) {
+  .layout.pixels:not(.touring) .applets { contain: size; align-self: stretch; position: static; max-height: none; overflow-y: auto; }
+}
+@media (max-width: 1239px) {
+  .layout.pixels { grid-template-rows: none; grid-template-areas: "desk side" "pix pix" "applets applets" "msgs msgs"; }
+  .layout.pixels.touring { grid-template-areas: "desk tour" "pix pix" "applets side" "msgs side"; }
+}
+@media (max-width: 1039px) {
+  .layout.pixels { grid-template-areas: "desk desk" "pix pix" "applets side" "msgs msgs"; }
+  .layout.pixels.touring { grid-template-areas: "desk desk" "pix pix" "tour tour" "applets side" "msgs msgs"; }
+}
+.pixelview { grid-area: pix; min-width: 0; background: #22262d; border: 1px solid #343a46; border-radius: 14px; padding: 14px; }
+.pix-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-bottom: 10px; }
+.pix-head h2 { margin: 0 8px 0 0; }
+.pix-label { font-size: 12px; color: #8a93a3; margin-right: -6px; }
+.pix-head > button[aria-pressed="true"] { background: #3b4250; border-color: #8a93a3; color: #fff; } /* the Ruler while it shows */
+.pix-words { font: 13px ui-monospace, monospace; font-variant-numeric: tabular-nums; color: #dde1e7; min-width: 16ch; }
+.pix-body { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 16px; }
+.pix-stage { position: relative; flex: none; background: #000; cursor: crosshair; margin: 1px; }
+.pix-stage canvas { position: absolute; image-rendering: pixelated; }
+.pix-stage .pic { left: 0; top: 0; }
+.pix-stage .over { left: -1px; top: -1px; pointer-events: none; }
+.pix-probe { flex: 1 1 250px; min-width: 250px; max-width: 520px; }
+.pix-probe .row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.pix-probe .hint { color: #8a93a3; font-size: 12px; margin: 8px 0; }
+.pix-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; margin-bottom: 8px; }
+.pix-line b { font: 600 30px/1.1 ui-monospace, monospace; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pix-line span { color: #8a93a3; }
+.pix-map { border-color: var(--held); }
+.pix-windows { margin-bottom: 10px; font-size: 13px; color: #dde1e7; }
+.pix-use { border-color: #35e08a; }
+.pix-usesaid.refused { color: #ff8a80; }
+/* A step of Map the windows: alone in its panel, to be read at a glance from where the device is */
+.pix-step { flex: 1 1 100%; background: #16181c; border: 1px solid #ffd60a; border-radius: 10px; padding: 14px 18px; }
+.pix-step .row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.pix-count { font-size: 13px; letter-spacing: .04em; text-transform: uppercase; color: #ffd60a; }
+.pix-what { font-size: 22px; font-weight: 600; line-height: 1.3; color: #fff; margin: 6px 0 8px; }
+.pix-action { font-size: 18px; line-height: 1.45; color: #dde1e7; margin: 0 0 10px; max-width: 70ch; }
+.pix-at { font: 600 44px/1.1 ui-monospace, monospace; font-variant-numeric: tabular-nums; white-space: nowrap; color: #fff; margin-bottom: 14px; }
+.pix-said { font-size: 15px; font-weight: 600; color: #dde1e7; margin: 0 0 8px; }
+.pix-table { border-collapse: collapse; font-size: 12px; color: #8a93a3; margin: 4px 0 12px; }
+.pix-table th { text-align: left; font-weight: 400; padding: 1px 14px 1px 0; }
+.pix-table td { font-family: ui-monospace, monospace; font-variant-numeric: tabular-nums; color: #35e08a; white-space: nowrap; }
+.pix-marks { font: 12px/1.5 ui-monospace, monospace; background: #0e1013; border: 1px solid #2a2f38; border-radius: 6px; padding: 8px; margin: 0 0 8px;
+  white-space: pre-wrap; overflow-wrap: anywhere; max-height: 300px; overflow: auto; user-select: text; }
+
+/* Message log */
+.log { font: 12px/1.5 ui-monospace, monospace; background: #0e1013; border: 1px solid #2a2f38; border-radius: 6px; padding: 8px; height: 220px; overflow: auto; }
+.log div { white-space: pre; }
+.log .in { color: #7fd88b; }
+.log .out { color: #7ab8ff; }
+.log .note { color: #e0b64a; }
+.log .err { color: #ff8a7a; }
+.log .applet { color: #aab2c0; }
+
+/* A simulated MasterHub: a quiet notice under the header, and the switch between Set up (a click selects a part) and Operate
+   (the pointer works the Controls). In Operate each tile has its plug, and the Controls take the pointer, a finger and the
+   keys; the selection and the open Placement's Places are not outlined meanwhile. */
+.simbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 2px 0 10px; }
+.simnote { font-size: 12px; color: #8a93a3; border: 1px dashed #3b4250; border-radius: 999px; padding: 1px 10px; }
+.mode { display: inline-flex; }
+.mode button { font-size: 12px; padding: 2px 12px; }
+.mode button:first-child { border-radius: 6px 0 0 6px; }
+.mode button:last-child { border-radius: 0 6px 6px 0; margin-left: -1px; }
+.mode button:not(:first-child, :last-child) { border-radius: 0; margin-left: -1px; }
+.mode button[aria-pressed="true"] { background: #3b4250; border-color: #8a93a3; color: #fff; }
+/* Operate's two ways to add to the simulation, no taller than the switch beside them, so the bar keeps its height */
+.simadd { display: inline-flex; align-items: center; gap: 6px; }
+.simadd button, .simadd select { font-size: 12px; padding: 2px 10px; }
+.simadd select { height: calc(1.4em + 6px); padding: 0 6px; background: #2a2f38; color: #dde1e7; border: 1px solid #3b4250; border-radius: 6px; cursor: pointer; }
+.simadd select:disabled { opacity: .4; cursor: default; }
+.tile > .plug { float: right; margin: -4px 0 0 8px; padding: 0 8px; font-size: 11px; }
+.tile.absent > .plug { opacity: 1; filter: none; }
+.desk.operate .sel, .desk.operate .inspected { outline: none; }
+.desk.operate .tile > .title { cursor: default; }
+.desk.operate .tile > .title:hover { color: #8a93a3; }
+.desk.operate .key, .desk.operate .knob, .desk.operate .dial, .desk.operate .fbar { touch-action: none; -webkit-user-select: none; user-select: none; }
+.desk.operate .fbar { cursor: ns-resize; }
+.desk.operate .board > .tile:is([data-turn="90"], [data-turn="270"]) .fbar { cursor: ew-resize; }
+.desk.operate .tile.base { cursor: default; }
+.desk.operate [tabindex]:focus-visible { outline: 2px solid #ffd84a; outline-offset: 2px; }
+
+/* The examples' heading in the Applets list, across the whole row, and the line under it */
+.appletlist h3.group { grid-column: 1 / -1; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: #8a93a3; margin: 10px 0 0; }
+.appletlist p.hint.group { grid-column: 1 / -1; margin: 0 0 2px; }
+
+/* The Tour: its button in the header and, while it runs, asks or has just ended, its panel beside the desk where the Applets
+   list stands otherwise (the list goes under it). Beside the desk, at a Stop, main.ts makes the panel as tall as the desk or
+   as the window below the panel's top, whichever is less: its text scrolls, and Back and Next stay at its foot, in sight with
+   the Keys. Narrower, the panel takes the inspectors' column beside the desk; narrower still, it goes under the desk at its
+   own height. */
+header .tour-start { padding: 4px 14px; }
+header .tour-start[aria-pressed="true"] { border-color: var(--held); }
+.layout.touring { grid-template-areas: "desk tour side" "msgs applets side"; }
+@media (max-width: 1239px) {
+  .layout.touring { grid-template-areas: "desk tour" "applets side" "msgs side"; }
+}
+@media (max-width: 1039px) {
+  .layout.touring { grid-template-areas: "desk desk" "tour tour" "applets side" "msgs msgs"; }
+}
+.tour { grid-area: tour; align-self: start; min-width: 0; display: flex; flex-direction: column;
+  background: #22262d; border: 1px solid var(--held); border-radius: 14px; padding: 12px 14px; font-size: 13px; }
+.tour h2 { margin: 0 0 8px; }
+.tour h1 { font-size: 16px; margin: 0 0 6px; }
+.tour .tour-body { flex: 1 1 auto; overflow-y: auto; min-height: 0; margin-right: -6px; padding-right: 6px; }
+.tour p { margin: 0 0 8px; }
+.tour h3 { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: #8a93a3; margin: 12px 0 4px; }
+.tour ul { margin: 0; padding-left: 18px; }
+.tour li { margin: 0 0 4px; }
+.tour dl { margin: 0; }
+.tour dt { margin: 8px 0 1px; }
+.tour dt .name { font-weight: 600; margin-right: 6px; }
+.tour dd { margin: 0; color: #aab2c0; }
+.tour code { font: 12px ui-monospace, monospace; color: #c9d1dc; overflow-wrap: anywhere; }
+.tour dt code { display: block; font-size: 11px; color: #8a93a3; }
+.tour pre { font: 12px/1.45 ui-monospace, monospace; background: #0e1013; border: 1px solid #2a2f38; border-radius: 6px; padding: 6px 8px; margin: 0 0 8px; overflow-x: auto; }
+.tour .tour-caption { margin-bottom: 4px; }
+.tour .tour-problems { margin: 0 0 8px; color: #ff8a7a; font-size: 12px; overflow-wrap: anywhere; }
+.tour .tour-note { color: #e0b64a; font-size: 12px; }
+.tour .tour-slots { color: var(--held); }
+.tour .hint { color: #8a93a3; font-size: 12px; margin: 10px 0 0; }
+.tour .tour-nav { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding-top: 10px; margin-top: 6px; border-top: 1px solid #343a46; }
+.tour .tour-nav .hint { margin: 0; }
+.tour .tour-nav .end { margin-left: auto; }
+.tour button.primary { border-color: var(--held); }

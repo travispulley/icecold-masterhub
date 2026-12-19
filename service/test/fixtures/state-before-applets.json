@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "lights": {
+    "base": [
+      {
+        "colour": "#ffffff",
+        "brightness": 10,
+        "effect": "static"
+      }
+    ],
+    "fader": [
+      {
+        "colour": "#ffffff",
+        "brightness": 10,
+        "effect": "static"
+      },
+      {
+        "colour": "#ffffff",
+        "brightness": 10,
+        "effect": "static"
+      },
+      {
+        "colour": "#ffffff",
+        "brightness": 10,
+        "effect": "static"
+      },
+      {
+        "colour": "#ffffff",
+        "brightness": 10,
+        "effect": "static"
+      },
+      {
+        "colour": "#ffffff",
+        "brightness": 10,
+        "effect": "static"
+      }
+    ],
+    "knob": [
+      {
+        "colour": "#ffffff",
+        "brightness": 4,
+        "effect": "off"
+      },
+      {
+        "colour": "#ffffff",
+        "brightness": 4,
+        "effect": "off"
+      },
+      {
+        "colour": "#ffffff",
+        "brightness": 4,
+        "effect": "off"
+      }
+    ]
+  },
+  "brightness": {
+    "key": 40,
+    "dial": 40
+  },
+  "keys": [
+    null,
+    null,
+    null,
+    "f0798d59e53bfd454732c83747ae73f68e4968017fb0045ea152f9bf49592a46-72x72.png",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+  ],
+  "panel": null,
+  "dial": null
+}

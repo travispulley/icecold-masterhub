@@ -1,0 +1,450 @@
+{
+  "state": {
+    "modules": {
+      "base": {
+        "present": true,
+        "light": {
+          "colour": "#102030",
+          "brightness": 33,
+          "effect": "breathing"
+        }
+      },
+      "key": {
+        "present": true,
+        "screen": {
+          "brightness": 62,
+          "panel": "/image/key/panel"
+        },
+        "keys": [
+          {
+            "down": false,
+            "image": null
+          },
+          {
+            "down": false,
+            "image": null
+          },
+          {
+            "down": false,
+            "image": null
+          },
+          {
+            "down": false,
+            "image": "/image/key/3"
+          },
+          {
+            "down": false,
+            "image": null
+          },
+          {
+            "down": false,
+            "image": null
+          },
+          {
+            "down": false,
+            "image": null
+          },
+          {
+            "down": false,
+            "image": null
+          },
+          {
+            "down": false,
+            "image": null
+          },
+          {
+            "down": false,
+            "image": null
+          },
+          {
+            "down": false,
+            "image": null
+          },
+          {
+            "down": false,
+            "image": null
+          },
+          {
+            "down": false,
+            "image": null
+          },
+          {
+            "down": false,
+            "image": null
+          },
+          {
+            "down": false,
+            "image": null
+          }
+        ]
+      },
+      "fader": {
+        "present": true,
+        "faders": [
+          {
+            "at": 0,
+            "light": {
+              "colour": "#00ff88",
+              "brightness": 20,
+              "effect": "static"
+            }
+          },
+          {
+            "at": 0,
+            "light": {
+              "colour": "#00ff88",
+              "brightness": 20,
+              "effect": "static"
+            }
+          },
+          {
+            "at": 0,
+            "light": {
+              "colour": "#00ff88",
+              "brightness": 20,
+              "effect": "static"
+            }
+          },
+          {
+            "at": 0,
+            "light": {
+              "colour": "#ff0000",
+              "brightness": 20,
+              "effect": "strobe"
+            }
+          },
+          {
+            "at": 0,
+            "light": {
+              "colour": "#00ff88",
+              "brightness": 20,
+              "effect": "static"
+            }
+          }
+        ]
+      },
+      "knob": {
+        "present": true,
+        "knobs": [
+          {
+            "down": false,
+            "light": {
+              "colour": "#abcdef",
+              "brightness": 9,
+              "effect": "static"
+            }
+          },
+          {
+            "down": false,
+            "light": {
+              "colour": "#ffaa00",
+              "brightness": 50,
+              "effect": "static"
+            }
+          },
+          {
+            "down": false,
+            "light": {
+              "colour": "#ffffff",
+              "brightness": 4,
+              "effect": "rainbow"
+            }
+          }
+        ]
+      },
+      "dial": {
+        "present": true,
+        "down": false,
+        "screen": {
+          "brightness": 17,
+          "image": "/image/dial"
+        }
+      }
+    },
+    "placements": [
+      {
+        "placement": "8ef885a3",
+        "applet": "signal",
+        "places": [
+          "base"
+        ],
+        "settings": {},
+        "pinned": true
+      },
+      {
+        "placement": "cdd9b4ce",
+        "applet": "picture",
+        "places": [
+          "key:0",
+          "key:1"
+        ],
+        "settings": {
+          "picture": {
+            "file": "09a91bd1dab0e40e355c9f0b3b3915c8d40fd7e471064157417bd2aa070db465"
+          }
+        },
+        "pinned": false
+      },
+      {
+        "placement": "c454411d",
+        "applet": "ripple",
+        "places": [
+          "key:5",
+          "key:6",
+          "key:7"
+        ],
+        "settings": {},
+        "pinned": false
+      },
+      {
+        "placement": "419c5b63",
+        "applet": "drift",
+        "places": [
+          "dial"
+        ],
+        "settings": {},
+        "pinned": false
+      },
+      {
+        "placement": "dabee1c4",
+        "applet": "drift",
+        "places": [
+          "key:10",
+          "key:11"
+        ],
+        "settings": {},
+        "pinned": false
+      }
+    ],
+    "presets": [
+      null,
+      null,
+      {
+        "name": "Before many",
+        "savedAt": "2026-12-10T21:02:30Z"
+      },
+      null,
+      null,
+      null
+    ],
+    "pictures": {
+      "/image/key/panel": "e27ba83f5afdb509897ee13c7fbb8ab305401ec8f3635af1ed88777b329188d1",
+      "/image/dial": "4f3f5b1bd6512c376b2997f5dd28b6b2d476424d57d6595b1cf43191d4c35af4",
+      "/image/key/3": "223f3b40ddcd697140f6f60c1c863ae6e0b38fcc190f5f124c2e1f116249a649"
+    }
+  },
+  "preset2": {
+    "modules": {
+      "base": {
+        "present": true,
+        "light": {
+          "colour": "#102030",
+          "brightness": 33,
+          "effect": "breathing"
+        }
+      },
+      "key": {
+        "present": true,
+        "screen": {
+          "brightness": 61,
+          "panel": "/image/key/panel"
+        },
+        "keys": [
+          {
+            "down": false,
+            "image": null
+          },
+          {
+            "down": false,
+            "image": null
+          },
+          {
+            "down": false,
+            "image": null
+          },
+          {
+            "down": false,
+            "image": "/image/key/3"
+          },
+          {
+            "down": false,
+            "image": null
+          },
+          {
+            "down": false,
+            "image": null
+          },
+          {
+            "down": false,
+            "image": null
+          },
+          {
+            "down": false,
+            "image": null
+          },
+          {
+            "down": false,
+            "image": null
+          },
+          {
+            "down": false,
+            "image": null
+          },
+          {
+            "down": false,
+            "image": null
+          },
+          {
+            "down": false,
+            "image": null
+          },
+          {
+            "down": false,
+            "image": null
+          },
+          {
+            "down": false,
+            "image": null
+          },
+          {
+            "down": false,
+            "image": "/image/key/14"
+          }
+        ]
+      },
+      "fader": {
+        "present": true,
+        "faders": [
+          {
+            "at": 0,
+            "light": {
+              "colour": "#00ff88",
+              "brightness": 20,
+              "effect": "static"
+            }
+          },
+          {
+            "at": 0,
+            "light": {
+              "colour": "#00ff88",
+              "brightness": 20,
+              "effect": "static"
+            }
+          },
+          {
+            "at": 0,
+            "light": {
+              "colour": "#00ff88",
+              "brightness": 20,
+              "effect": "static"
+            }
+          },
+          {
+            "at": 0,
+            "light": {
+              "colour": "#ff0000",
+              "brightness": 20,
+              "effect": "strobe"
+            }
+          },
+          {
+            "at": 0,
+            "light": {
+              "colour": "#00ff88",
+              "brightness": 20,
+              "effect": "static"
+            }
+          }
+        ]
+      },
+      "knob": {
+        "present": true,
+        "knobs": [
+          {
+            "down": false,
+            "light": {
+              "colour": "#abcdef",
+              "brightness": 9,
+              "effect": "static"
+            }
+          },
+          {
+            "down": false,
+            "light": {
+              "colour": "#ffffff",
+              "brightness": 4,
+              "effect": "off"
+            }
+          },
+          {
+            "down": false,
+            "light": {
+              "colour": "#ffffff",
+              "brightness": 4,
+              "effect": "rainbow"
+            }
+          }
+        ]
+      },
+      "dial": {
+        "present": true,
+        "down": false,
+        "screen": {
+          "brightness": 17,
+          "image": "/image/dial"
+        }
+      }
+    },
+    "placements": [
+      {
+        "placement": "8ef885a3",
+        "applet": "signal",
+        "places": [
+          "base"
+        ],
+        "settings": {},
+        "pinned": true
+      },
+      {
+        "placement": "cdd9b4ce",
+        "applet": "picture",
+        "places": [
+          "key:0",
+          "key:1"
+        ],
+        "settings": {
+          "picture": {
+            "file": "09a91bd1dab0e40e355c9f0b3b3915c8d40fd7e471064157417bd2aa070db465"
+          }
+        },
+        "pinned": false
+      },
+      {
+        "placement": "c454411d",
+        "applet": "ripple",
+        "places": [
+          "key:5",
+          "key:6",
+          "key:7"
+        ],
+        "settings": {},
+        "pinned": false
+      },
+      {
+        "placement": "419c5b63",
+        "applet": "drift",
+        "places": [
+          "dial"
+        ],
+        "settings": {},
+        "pinned": false
+      }
+    ],
+    "pictures": {
+      "/image/key/panel": "e27ba83f5afdb509897ee13c7fbb8ab305401ec8f3635af1ed88777b329188d1",
+      "/image/dial": "4f3f5b1bd6512c376b2997f5dd28b6b2d476424d57d6595b1cf43191d4c35af4",
+      "/image/key/3": "223f3b40ddcd697140f6f60c1c863ae6e0b38fcc190f5f124c2e1f116249a649",
+      "/image/key/14": "73ff1c5d455dd5f764e2db8208a47f26b15bea9461531a09737df9764e628d61"
+    }
+  }
+}

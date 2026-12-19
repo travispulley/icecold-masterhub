@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MasterHub Bench</title>
+<link rel="stylesheet" href="./bench.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>MasterHub Bench</h1>
+    <span id="status" class="status">connecting</span>
+    <span id="notice" class="status off" role="status" hidden></span>
+    <span class="history">
+      <button id="undo" title="Undo (Ctrl+Z)" disabled>Undo</button>
+      <button id="redo" title="Redo (Ctrl+Shift+Z or Ctrl+Y)" disabled>Redo</button>
+      <button id="history-toggle" aria-pressed="false" aria-controls="historypanel" disabled>History</button>
+    </span>
+    <button id="settings-toggle" class="settings-toggle" aria-pressed="false" aria-controls="settingspanel" disabled>Settings</button>
+    <button id="tour" class="tour-start" aria-pressed="false" title="A walk through the Applets: each Stop places some for you and says what to try" disabled>Tour</button>
+  </header>
+  <div id="darkbar" class="darkbar" role="status" hidden>
+    <span class="darkmark">Dark</span>
+    <span id="darknote" class="darknote"></span>
+    <button id="darkwake" title="Wake the MasterHub now: it shows what it showed, and nothing is changed">Wake</button>
+  </div>
+  <section id="settingspanel" class="settingspanel" aria-label="Settings" hidden>
+    <div class="head">
+      <h2>Settings</h2>
+      <button id="settings-close" class="close" aria-label="Close Settings" title="Close the panel (the Settings button in the header opens it again)">×</button>
+    </div>
+    <div class="fields">
+      <label for="dark-when">Go dark</label>
+      <select id="dark-when"></select>
+      <label for="dark-minutes">Minutes with no Control touched</label>
+      <input id="dark-minutes" type="number" min="1" max="240" step="1" inputmode="numeric">
+      <label for="dark-first">The first touch in the dark</label>
+      <select id="dark-first"></select>
+    </div>
+    <p id="dark-note" class="hint"></p>
+    <div class="foot">
+      <button id="dark-now">Dark now</button>
+      <span class="hint">Dark is a black picture at the lowest brightness on every Screen, and every Light off. Nothing you have set is changed.</span>
+    </div>
+  </section>
+  <div id="simbar" class="simbar" hidden>
+    <span id="simnote" class="simnote">Simulated MasterHub: no device is attached</span>
+    <span class="mode" role="group" aria-label="What the pointer does on the MasterHub">
+      <button id="mode-setup" aria-pressed="true" title="A click selects a part, to set what it shows">Set up</button>
+      <button id="mode-operate" aria-pressed="false" title="The pointer works the Controls, as a hand on the device would">Operate</button>
+    </span>
+    <span id="simadd" class="simadd" hidden>
+      <button id="add-hub" title="Plug in a whole new MasterHub: a Base and a Module of each kind but the Roller module">Add a MasterHub</button>
+      <select id="add-module" aria-label="Add a Module" title="Plug in one new Module">
+        <option value="">Add a Module…</option>
+        <option value="key">Key module</option>
+        <option value="fader">Fader module</option>
+        <option value="knob">Knob module</option>
+        <option value="dial">Dial module</option>
+        <option value="roller">Roller module</option>
+      </select>
+      <select id="add-to" aria-label="The MasterHub the new Module goes on" hidden></select>
+    </span>
+  </div>
+  <p id="intro" class="sub">The page looks like the MasterHub and draws only what the Service sends. Click any part to set what it shows, or choose an Applet to place.</p>
+  <h2 class="presets-title">Presets</h2>
+  <div id="presets" class="presets"></div>
+  <div class="layout">
+    <div id="desk" class="desk"></div>
+    <section id="tourpanel" class="tour" aria-label="Tour" hidden></section>
+    <section class="applets">
+      <h2>Applets</h2>
+      <div id="pickbar" class="pickbar" hidden></div>
+      <div id="appletlist" class="appletlist"></div>
+    </section>
+    <aside class="side">
+      <div class="side-in">
+        <section id="historypanel" class="historypanel" aria-label="History" hidden>
+          <div class="head">
+            <h2>History</h2>
+            <button id="history-close" class="close" aria-label="Close History" title="Close the list (the History button by Undo and Redo opens it again)">×</button>
+          </div>
+          <ol id="historylist" class="historylist"></ol>
+          <p class="hint">Newest first. A click on a row goes to that state.</p>
+        </section>
+        <nav id="hubnav" class="hubnav" aria-label="MasterHubs" hidden></nav>
+        <div id="placement" class="insp placement" hidden></div>
+        <div id="inspector" class="insp"></div>
+      </div>
+    </aside>
+    <section id="pixelview" class="pixelview" aria-label="Pixel view" hidden></section>
+    <section class="messages">
+      <h2>Messages</h2>
+      <div id="log" class="log"></div>
+    </section>
+  </div>
+</main>
+<script type="module" src="./main.ts"></script>
+</body>
+</html>

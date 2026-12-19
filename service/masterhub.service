@@ -1,0 +1,24 @@
+[Unit]
+Description=MasterHub Service (Controls, Screens and Lighting over ws://127.0.0.1:2516)
+# A start that keeps failing must stop. Each failed start runs ExecStopPost, which sends the Key and Dial modules a hand-back
+# SET; while they play their animation the firmware queues those SETs without acting on them, and after 64 its queue is full
+# and the Module answers nothing until it is replugged. With RestartSec=6 systemd's default limit (5 starts in 10 s) is never
+# reached; this one stops the unit after 5 starts in 5 minutes.
+StartLimitIntervalSec=300
+StartLimitBurst=5
+
+[Service]
+# %h is your home folder. These two lines expect the repo at ~/projects/masterhub and Bun where its installer puts it
+# (~/.bun/bin/bun): change them if yours are elsewhere.
+WorkingDirectory=%h/projects/masterhub/service
+ExecStart=%h/.bun/bin/bun src/main.ts
+# After an exit the Service could not hand back from (SIGKILL, OOM, a native crash), hand the Key and Dial modules back.
+ExecStopPost=/bin/sh -c '[ "$$SERVICE_RESULT" = success ] || exec %h/.bun/bin/bun src/handback.ts'
+Restart=on-failure
+# A Module taken again soon after a hand-back can refuse every command; wait about 6 s (HubDeck).
+RestartSec=6
+KillSignal=SIGTERM
+TimeoutStopSec=5
+
+[Install]
+WantedBy=default.target

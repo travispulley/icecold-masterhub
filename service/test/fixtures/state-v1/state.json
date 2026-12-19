@@ -1,0 +1,129 @@
+{
+  "version": 1,
+  "lights": {
+    "base": [
+      {
+        "colour": "#102030",
+        "brightness": 33,
+        "effect": "breathing"
+      }
+    ],
+    "fader": [
+      {
+        "colour": "#00ff88",
+        "brightness": 20,
+        "effect": "static"
+      },
+      {
+        "colour": "#00ff88",
+        "brightness": 20,
+        "effect": "static"
+      },
+      {
+        "colour": "#00ff88",
+        "brightness": 20,
+        "effect": "static"
+      },
+      {
+        "colour": "#ff0000",
+        "brightness": 20,
+        "effect": "strobe"
+      },
+      {
+        "colour": "#00ff88",
+        "brightness": 20,
+        "effect": "static"
+      }
+    ],
+    "knob": [
+      {
+        "colour": "#abcdef",
+        "brightness": 9,
+        "effect": "static"
+      },
+      {
+        "colour": "#ffaa00",
+        "brightness": 50,
+        "effect": "static"
+      },
+      {
+        "colour": "#ffffff",
+        "brightness": 4,
+        "effect": "rainbow"
+      }
+    ]
+  },
+  "brightness": {
+    "key": 62,
+    "dial": 17
+  },
+  "keys": [
+    null,
+    null,
+    null,
+    "f0798d59e53bfd454732c83747ae73f68e4968017fb0045ea152f9bf49592a46-72x72.png",
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+  ],
+  "panel": "2a3b65147383144c4f955b90d322eb123c09a8a4ade1a5e7d47d56a925e2f1ab-480x272.png",
+  "dial": "98eee2648a0eebd98cebcfce9e9b1cfa936af670d81f6a155364e85152894c32-240x240.png",
+  "placements": [
+    {
+      "id": "cdd9b4ce",
+      "applet": "picture",
+      "places": [
+        "key:0",
+        "key:1"
+      ],
+      "settings": {
+        "picture": {
+          "file": "09a91bd1dab0e40e355c9f0b3b3915c8d40fd7e471064157417bd2aa070db465"
+        }
+      },
+      "pinned": false
+    },
+    {
+      "id": "c454411d",
+      "applet": "ripple",
+      "places": [
+        "key:5",
+        "key:6",
+        "key:7"
+      ],
+      "settings": {},
+      "pinned": false
+    },
+    {
+      "id": "419c5b63",
+      "applet": "drift",
+      "places": [
+        "dial"
+      ],
+      "settings": {},
+      "pinned": false
+    },
+    {
+      "id": "dabee1c4",
+      "applet": "drift",
+      "places": [
+        "key:10",
+        "key:11"
+      ],
+      "settings": {},
+      "pinned": false
+    }
+  ],
+  "loaded": {
+    "slot": 2,
+    "changed": true
+  }
+}

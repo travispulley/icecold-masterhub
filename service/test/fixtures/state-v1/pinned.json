@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "placements": [
+    {
+      "id": "8ef885a3",
+      "applet": "signal",
+      "places": [
+        "base"
+      ],
+      "settings": {},
+      "pinned": true
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+# Written by the Service for an editor into any `own` Applet folder that lacks them, as `bun run sim --own test/fixtures/applets` makes this one
+masterhub.d.ts
+tsconfig.json
