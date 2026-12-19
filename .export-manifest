@@ -1,5 +1,5 @@
-# Written by export-public: the files the last export wrote here, from b4440f6. The next export removes only what
-# this names and no longer exports.
+# Written by export-public: the files the last export wrote here. The next export removes only what this names
+# and no longer exports.
 .gitignore
 CONTRIBUTING.md
 GLOSSARY.md
