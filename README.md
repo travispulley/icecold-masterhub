@@ -19,7 +19,8 @@ Cooler Master has not documented. It may misbehave on yours, and nobody can prom
 - **Please share it.** If you know someone with a MasterHub, or a place where its owners talk, pass this on: a star, a
   post or a link is how it finds the people it is for.
 
-Development is on Linux first. Windows and macOS support are possible, and will come after it.
+Development is on Linux first. macOS support is next on the list, and Windows support is wanted too: neither is ruled
+out, and help with either is welcome.
 
 ![The Bench on a simulated MasterHub](docs/images/bench-simulated.png)
 
@@ -195,15 +196,18 @@ ws.onmessage = (e) => {
   From an extreme angle a pixel or two more can be glimpsed, and another unit may differ; the Bench's ruler picture,
   Probe and Map the windows map it on a device, and what the walk records can be set as that Key module's own table
   in place of the default. See [Key pixels](service/README.md#key-pixels-the-canvas-the-void-and-the-nudge).
-- **Dark when idle is not yet seen on a real device.** The MasterHubs can go dark with the computer's displays, after
+- **Dark when idle has been seen on one desktop only.** The MasterHubs can go dark with the computer's displays, after
   some minutes untouched, or when asked ([Dark when idle](service/README.md#dark-when-idle)); it is off until you
-  turn it on in the Bench's Settings. It is built and tested on the simulated MasterHub. A dark Screen is a black
-  picture at the lowest brightness, not a backlight turned off, and whether this desktop's display sleep is seen
-  where the Service reads it has not been checked.
+  turn it on in the Bench's Settings. On Travis's desktop the MasterHub went dark when the display slept and came back
+  when a mouse movement woke the display; going dark after minutes untouched, or when asked, is built and tested on
+  the simulated MasterHub and not yet seen on a device. A dark Screen is a black picture at the lowest brightness,
+  not a backlight turned off: that is as dark as the stock firmware lets a Screen go.
 - **One picture does not span two Key modules.** An Applet's Keys are all on one Key module.
 - **Lights cannot be animated frame by frame.** A Module takes about ten Lighting changes a second, so Applets set an
   Effect and let the Module run it. Effects on different Modules do not stay in step.
-- **Linux only** for a real device; no Windows or macOS transport.
+- **Linux only, for now,** for a real device: there is no Windows or macOS transport yet. macOS is next on the list
+  after Linux. Windows is wanted too, and is behind only because the author has no Windows machine to need it on: many
+  MasterHub owners do, so a Windows transport is a contribution that would be especially welcome.
 - **Not yet confirmed on a real device:** coming back by itself after the computer sleeps, and the user unit starting
   at boot. Both are built, and the first is tested on the simulated MasterHub.
 - No bindings to other programs (audio volume, OBS, and so on) are included. Those are Applets and Clients waiting to
@@ -237,8 +241,10 @@ hardware would punish. New behaviour comes with a test of that kind.
 
 ## Related work
 
-Ice Cold has two more repos. `icecold-masterhub-firmware` is open firmware for the Base and the Modules: none of it
-runs on hardware yet. `icecold-masterhub-accessories` is accessories you make yourself: printed parts so far, with room for boards.
+Ice Cold has two more repos. [`icecold-masterhub-firmware`](https://github.com/travispulley/icecold-masterhub-firmware) is open firmware for the
+Base and the Modules: none of it runs on hardware yet.
+[`icecold-masterhub-accessories`](https://github.com/travispulley/icecold-masterhub-accessories) is accessories you make yourself: printed parts so
+far, with room for boards.
 
 This stands on what others worked out and published about the MasterHub's protocol, with thanks:
 [HubDeck](https://github.com/Przemotar/hubdeck), OpenMasterHUB (`hoxton314/openmasterhub`),
