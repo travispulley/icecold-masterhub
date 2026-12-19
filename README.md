@@ -1,11 +1,15 @@
 # Ice Cold MasterHub on Linux
 
-An open Service for the Cooler Master MasterHub, the modular desk controller made of a Base and snap-on Modules: 15 Keys
+Ice Cold is an open Service for the Cooler Master MasterHub, the modular desk controller made of a Base and snap-on Modules: 15 Keys
 over a Screen, 5 Faders, 3 Knobs, a Dial with a round Screen, and 2 rollers that the Service only listens to. Cooler Master's own software is Windows-only. This runs
 on Linux, drives every Control, Screen and Light of every MasterHub you plug in, and lets small programs of your own
 decide what each part does.
 
 **You do not need a MasterHub to try it.** A simulated one is built in.
+
+**Experimental.** Ice Cold is one person's work, run on one MasterHub only, over a protocol Cooler Master has not
+documented. It may misbehave on yours, and nobody can promise it cannot harm it: read
+[Is it safe for the device?](#is-it-safe-for-the-device) before you plug one in. The simulated MasterHub risks nothing.
 
 ![The Bench on a simulated MasterHub](docs/images/bench-simulated.png)
 
@@ -14,7 +18,7 @@ decide what each part does.
 *Several MasterHubs on one Service: each has a section of its own in the Bench, and one Applet (Level, here) can hold
 Faders on two of them.*
 
-This project is unofficial. It is not made, endorsed or supported by Cooler Master. "MasterHub" and "Cooler Master"
+Ice Cold is unofficial. It is not made, endorsed or supported by Cooler Master. "MasterHub" and "Cooler Master"
 belong to their owners and are used here only to say which hardware this is for.
 
 ## What is here
@@ -114,7 +118,8 @@ of Module, a never-send list, and a rule against the one read that can wedge a K
 MasterHub enforces the same rules against the Service in every test. The rules, and how each was learned, are in
 [the protocol notes](docs/protocol.md#safety-rules). Nothing here changes a Module's firmware or anything it stores.
 
-That said: this is one person's work on one unit, built on an undocumented protocol. Use it at your own risk.
+That said: this is one person's work on one unit, built on an undocumented protocol. Use it at your own risk: it
+comes with no warranty ([LICENSE](LICENSE)).
 
 ## Make it do something
 
@@ -222,7 +227,8 @@ hardware would punish. New behaviour comes with a test of that kind.
 
 ## Related work
 
-Open firmware for the Modules is a separate project, `icecold-masterhub-firmware`.
+Ice Cold has two more repos. `icecold-masterhub-firmware` is open firmware for the Base and the Modules: none of it
+runs on hardware yet. `icecold-masterhub-accessories` is printable accessories for the Base.
 
 This stands on what others worked out and published about the MasterHub's protocol, with thanks:
 [HubDeck](https://github.com/Przemotar/hubdeck), OpenMasterHUB (`hoxton314/openmasterhub`),
