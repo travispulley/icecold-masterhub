@@ -35,7 +35,8 @@ messages.
 
 This repo is a published snapshot of the tree the work is done in. A pull request is welcome and is read here, but it is
 not merged with the button: it is applied to the working tree with its author kept, and comes back in the next
-export. The pull request is then closed with a link to that export.
+export, whose commit names you with a `Co-authored-by` line. The pull request is then closed with a link to that
+export.
 
 ## Licence
 
