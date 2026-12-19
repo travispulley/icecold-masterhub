@@ -144,9 +144,9 @@ nothing was written to it. One GET `2e` was then sent to it by a probe, on 2026-
 nothing else has ever been sent. The Service sends that same GET at each join of a Roller module, and nothing else
 (decided 2026-12-11, once the probe had answered). The Service's handling of a Roller module was built and tested on
 the simulated MasterHub. On the device the Service has joined one Roller module (2026-12-11, on pad `1.4.3`, where
-`hello` places it as the rule gives), and a Client has heard one stroke of a roller through it (2026-12-11: twelve
-`roller` messages in half a second, all index 1 and `-1`; which roller was pushed was not noted). Index 0 and `+1`
-have not been heard through the Service on the device.
+`hello` places it as the rule gives), and a Client has heard a stroke of a roller through it (2026-12-11: twelve
+`roller` messages in half a second, all index 1 and `-1`). Both rollers were heard both ways on the device by listening
+to the Module itself (2026-12-10: 43 reports, each roller with `00` and with `01`).
 
 | Item | Bytes | Notes |
 | --- | --- | --- |
@@ -159,7 +159,7 @@ have not been heard through the Service on the device.
 | GETs | not sent | `2e` was read from the device once, by a probe, on 2026-12-11: `2e 0f 28 35 3e 25` and then `01.00.03.01`, the Knob module's shape (`2e 0f <4 bytes> <11-char version>`). `2d`, `2f`, `30`, `31` and `36` answer as the Knob module's do, by the firmware reading; none of those has been sent to the device, so none is proven. The Service sends none, `2e` included. |
 | Never send | | Output `2a`, `2b`, `31`, `49` and `4a` write flash (`2a`, `49` and `4a` also restart into the loader), as on the other M0 Modules. `32` and `33` only read, and are not needed. |
 | Numbering and direction, seen | | Seen on Travis's unit on 2026-12-11, by listening while he pushed one roller one way: with the Module right way up (lying across, its contact end on the right), index 1 is the left roller, the one at the end away from the contacts, and its top pushed up (away from a person sitting at the Module's bottom edge) is `00`, so `clicks` `-1`. |
-| Numbering and direction, follows | | It follows, from the firmware reading and from there being two rollers, that index 0 is the right roller, at the contact end, and that `+1` is down (the top pushed toward that person) on both; the Vendor app reads the bytes the same way: the first byte as the right wheel, the second as the left, and `01` as down. Index 0 and the down direction were heard in an earlier, unlabelled listen but not in a deliberate one. |
+| Numbering and direction, follows | | It follows, from the firmware reading and from there being two rollers, that index 0 is the right roller, at the contact end, and that `+1` is down (the top pushed toward that person) on both; the Vendor app reads the bytes the same way: the first byte as the right wheel, the second as the left, and `01` as down. Both rollers were heard both ways on the device on 2026-12-10 (43 reports: `ff 00` 10 times, `ff 01` 10, `00 ff` 13, `01 ff` 10), with no note of which roller or which way each was. |
 | Not yet known | | How far a roller moves for one report, and whether its board has LEDs. |
 
 ## Dial module (`0206`, M131E)
