@@ -7,9 +7,19 @@ decide what each part does.
 
 **You do not need a MasterHub to try it.** A simulated one is built in.
 
-**Experimental.** Ice Cold is one person's work, run on one MasterHub only, over a protocol Cooler Master has not
-documented. It may misbehave on yours, and nobody can promise it cannot harm it: read
+**Experimental, and a work in progress.** Ice Cold is one person's work, run on one MasterHub only, over a protocol
+Cooler Master has not documented. It may misbehave on yours, and nobody can promise it cannot harm it: read
 [Is it safe for the device?](#is-it-safe-for-the-device) before you plug one in. The simulated MasterHub risks nothing.
+
+**Your help is very much appreciated.** Contributions, feedback and testing all are:
+
+- **Try it**, on the simulated MasterHub or on your own, and say what worked and what did not: in
+  [Discussions](https://github.com/travispulley/icecold-masterhub/discussions) or in an issue.
+- **Send a change**: [CONTRIBUTING.md](CONTRIBUTING.md) says how.
+- **Please share it.** If you know someone with a MasterHub, or a place where its owners talk, pass this on: a star, a
+  post or a link is how it finds the people it is for.
+
+Development is on Linux first. Windows and macOS support are possible, and will come after it.
 
 ![The Bench on a simulated MasterHub](docs/images/bench-simulated.png)
 
