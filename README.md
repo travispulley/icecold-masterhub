@@ -222,7 +222,7 @@ hardware would punish. New behaviour comes with a test of that kind.
 
 ## Related work
 
-Open firmware for the Modules is a separate project, `masterhub-firmware`.
+Open firmware for the Modules is a separate project, `icecold-masterhub-firmware`.
 
 This stands on what others worked out and published about the MasterHub's protocol, with thanks:
 [HubDeck](https://github.com/Przemotar/hubdeck), OpenMasterHUB (`hoxton314/openmasterhub`),
