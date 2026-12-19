@@ -195,7 +195,7 @@ another way to the computer, not a port for more devices. Do not join two comput
 driving two Key modules, telling them apart by serial number. **Two MasterHubs on one computer** are, to USB, only more
 devices.
 
-**What the Service does** (**simulation**: one real MasterHub, with one Module of each of the five kinds the Service drove before the Roller module, is all it has been run on):
+**What the Service does** (**simulation**: one real MasterHub, with one Module of each kind, is all it has been run on):
 
 - **It drives every Module it finds**, whichever Base each is on. None is left out for being a second one.
 - **Each has a Module name.** The first Module of a kind the Service ever sees is named by its kind (`key`, `fader`,

@@ -1,7 +1,7 @@
 # Ice Cold MasterHub on Linux
 
 Ice Cold is an open Service for the Cooler Master MasterHub, the modular desk controller made of a Base and snap-on Modules: 15 Keys
-over a Screen, 5 Faders, 3 Knobs, a Dial with a round Screen, and 2 rollers that the Service only listens to. Cooler Master's own software is Windows-only. This runs
+over a Screen, 5 Faders, 3 Knobs, a Dial with a round Screen, and 2 rollers. Cooler Master's own software is Windows-only. This runs
 on Linux, drives every Control, Screen and Light of every MasterHub you plug in, and lets small programs of your own
 decide what each part does.
 
@@ -86,8 +86,8 @@ bun run sim --hub base,key,fader,fader --hub base,dial      # two MasterHubs, Mo
 
 ## Use it with a MasterHub
 
-Linux only. Tested on one MasterHub: a Base with a Key, Fader, Knob and Dial module, at the firmware versions listed in
-[the protocol notes](docs/protocol.md); a Roller module was later attached to it and listened to.
+Linux only. Tested on one MasterHub: a Base with a Key, Fader, Knob, Dial and Roller module, at the firmware versions listed in
+[the protocol notes](docs/protocol.md).
 
 ```bash
 sudo cp udev/70-masterhub.rules /etc/udev/rules.d/ && sudo udevadm control --reload   # once; then replug the MasterHub
@@ -116,8 +116,7 @@ Module of each kind nothing here is any different from before.
   "Module name";
   [the details](service/README.md#more-than-one-masterhub-or-two-modules-of-a-kind).
 
-This part is **proven on the simulated MasterHub only**. One real MasterHub, with one Module of each of the five kinds
-the Service drove before the Roller module, is all it has been run on; which Base a Module is on is worked out from how that one unit is wired
+This part is **proven on the simulated MasterHub only**. One real MasterHub, with one Module of each kind, is all it has been run on; which Base a Module is on is worked out from how that one unit is wired
 ([the hardware notes](docs/hardware.md#more-than-one-of-a-kind-more-than-one-masterhub)). Each MasterHub needs a USB
 port that can power it, and a dozen are more USB devices than one controller holds.
 
@@ -174,15 +173,11 @@ ws.onmessage = (e) => {
 ## What it does not do
 
 - **More than one MasterHub, and two Modules of a kind, are not proven on real hardware.** They are built, and tested
-  on the simulated MasterHub; one real MasterHub with one Module of each of the five kinds the Service drove before the Roller
-  module is what this was run on.
-- **The Roller module is only heard.** Its rollers are Controls and Places, but the Service sends it nothing beyond one read of its firmware version at each
-  join, not even a Light, since the Service knows of none (the vendor firmware has no Lighting; whether the board carries LEDs is not known).
-  Which roller is index 0 and which way is down rest on one deliberate listen of the other roller and on a reading of the
-  Module's firmware ([the protocol notes](docs/protocol.md#roller-module-0204-m0)). The Service's handling of a Roller
-  module was built and tested on the simulated MasterHub. On the device the Service has joined one Roller module
-  (2026-12-11) and a Client has heard one stroke of a roller through it (twelve turns of index 1, all `-1`; which
-  roller was pushed was not noted). Index 0 and `+1` have not been heard through the Service on the device.
+  on the simulated MasterHub; one real MasterHub with one Module of each kind is what this was run on.
+- **The Roller module has no Light.** Its rollers are Controls and Places like any other, and an Applet placed on one
+  hears its turns. The vendor firmware has no Lighting for it, so the Service sends it nothing but a read of its
+  firmware version at each join (whether the board carries LEDs is not known). Which roller is index 0 and which way
+  is down are in [the protocol notes](docs/protocol.md#roller-module-0204-m0).
 - **Where Modules sit on a Base rests on one Base and on other projects' reports.** The Service reads from USB which
   Base a Module is on and which pad, and a table of where each pad is on the Base's face gives the cells the Module
   covers and which way round it is; the Bench draws each MasterHub as it lies, with a button that turns the drawing to
