@@ -1,4 +1,4 @@
-# MasterHub on Linux
+# Ice Cold MasterHub on Linux
 
 An open Service for the Cooler Master MasterHub, the modular desk controller made of a Base and snap-on Modules: 15 Keys
 over a Screen, 5 Faders, 3 Knobs, a Dial with a round Screen, and 2 rollers that the Service only listens to. Cooler Master's own software is Windows-only. This runs
