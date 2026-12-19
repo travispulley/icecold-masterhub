@@ -19,8 +19,8 @@ Cooler Master has not documented. It may misbehave on yours, and nobody can prom
 - **Please share it.** If you know someone with a MasterHub, or a place where its owners talk, pass this on: a star, a
   post or a link is how it finds the people it is for.
 
-Development is on Linux first. macOS support is next on the list, and Windows support is wanted too: neither is ruled
-out, and help with either is welcome.
+Development is on Linux first. macOS support is next on the list. Windows support is a low priority, and not ruled
+out: help with either is welcome.
 
 ![The Bench on a simulated MasterHub](docs/images/bench-simulated.png)
 
@@ -198,7 +198,7 @@ ws.onmessage = (e) => {
   in place of the default. See [Key pixels](service/README.md#key-pixels-the-canvas-the-void-and-the-nudge).
 - **Dark when idle has been seen on one desktop only.** The MasterHubs can go dark with the computer's displays, after
   some minutes untouched, or when asked ([Dark when idle](service/README.md#dark-when-idle)); it is off until you
-  turn it on in the Bench's Settings. On Travis's desktop the MasterHub went dark when the display slept and came back
+  turn it on in the Bench's Settings. On that desktop the MasterHub went dark when the display slept and came back
   when a mouse movement woke the display; going dark after minutes untouched, or when asked, is built and tested on
   the simulated MasterHub and not yet seen on a device. A dark Screen is a black picture at the lowest brightness,
   not a backlight turned off: that is as dark as the stock firmware lets a Screen go.
@@ -206,8 +206,7 @@ ws.onmessage = (e) => {
 - **Lights cannot be animated frame by frame.** A Module takes about ten Lighting changes a second, so Applets set an
   Effect and let the Module run it. Effects on different Modules do not stay in step.
 - **Linux only, for now,** for a real device: there is no Windows or macOS transport yet. macOS is next on the list
-  after Linux. Windows is wanted too, and is behind only because the author has no Windows machine to need it on: many
-  MasterHub owners do, so a Windows transport is a contribution that would be especially welcome.
+  after Linux. Windows is not ruled out: it is a low priority, and a Windows transport is a welcome contribution.
 - **Not yet confirmed on a real device:** coming back by itself after the computer sleeps, and the user unit starting
   at boot. Both are built, and the first is tested on the simulated MasterHub.
 - No bindings to other programs (audio volume, OBS, and so on) are included. Those are Applets and Clients waiting to
